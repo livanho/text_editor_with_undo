@@ -1,0 +1,38 @@
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "background": "#f8fafc",
+    "primaryColor": "#dbeafe",
+    "primaryTextColor": "#0f172a",
+    "primaryBorderColor": "#1e3a8a",
+    "lineColor": "#0f172a",
+    "fontFamily": "Segoe UI",
+    "fontSize": "16px"
+  }
+}}%%
+flowchart TD
+  A([Start]) --> B[Initialize text as empty list]
+  B --> C[Initialize operation stack as empty list]
+  C --> D{Read command}
+
+  D -->|quit| Z([Stop])
+  D -->|add| E[Append character to text]
+  E --> F[Push add operation to stack]
+  F --> D
+
+  D -->|delete| G{Text empty?}
+  G -->|yes| D
+  G -->|no| H[Pop last character from text]
+  H --> I[Push delete operation to stack]
+  I --> D
+
+  D -->|undo| J{Stack empty?}
+  J -->|yes| D
+  J -->|no| K[Pop last operation from stack]
+  K --> L{Operation type}
+  L -->|add| M[Pop last character from text]
+  L -->|delete| N[Append saved character to text]
+  M --> D
+  N --> D
+
+  D -->|other command| D
